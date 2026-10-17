@@ -223,7 +223,8 @@
             .variations { grid-template-columns: 1fr; }
             .form-grid { grid-template-columns: 1fr; }
         }
-    </style>
+    [class*="icon"]:empty{display:none}
+</style>
 </head>
 <body>
 
@@ -234,20 +235,20 @@
     <div class="nav-section">
         <div class="nav-label">Generate</div>
         <button class="nav-item active" onclick="showPage('email')" id="nav-email">
-            <span class="nav-icon">✉️</span> Cold Email
+            <span class="nav-icon"></span> Cold Email
         </button>
         <button class="nav-item" onclick="showPage('followup')" id="nav-followup">
-            <span class="nav-icon">📬</span> Follow-Ups
+            <span class="nav-icon"></span> Follow-Ups
         </button>
         <button class="nav-item" onclick="showPage('social')" id="nav-social">
-            <span class="nav-icon">💼</span> LinkedIn / DM
+            <span class="nav-icon"></span> LinkedIn / DM
         </button>
     </div>
 
     <div class="nav-section" style="margin-top:16px;">
         <div class="nav-label">Library</div>
         <button class="nav-item" onclick="showPage('saved')" id="nav-saved">
-            <span class="nav-icon">💾</span> Saved Emails
+            <span class="nav-icon"></span> Saved Emails
         </button>
     </div>
 
@@ -264,7 +265,7 @@
             </div>
         </div>
         <button class="nav-item" onclick="logout()" style="margin-top:4px;">
-            <span class="nav-icon">↩️</span> Logout
+            <span class="nav-icon"></span> Logout
         </button>
     </div>
 </aside>
@@ -280,7 +281,7 @@
         </div>
 
         <div class="card">
-            <div class="card-title">✉️ Email Details</div>
+            <div class="card-title"> Email Details</div>
 
             <!-- Templates -->
             <div style="margin-bottom: 20px;">
@@ -357,19 +358,19 @@
 
             <!-- Subject Lines -->
             <div class="card">
-                <div class="card-title">📌 Subject Lines (click to copy)</div>
+                <div class="card-title"> Subject Lines (click to copy)</div>
                 <div class="subjects-list" id="subjectsList"></div>
             </div>
 
             <!-- Variations -->
             <div class="card">
-                <div class="card-title">🔀 Email Variations</div>
+                <div class="card-title"> Email Variations</div>
                 <div class="variations" id="variationsList"></div>
             </div>
 
             <!-- Tips -->
             <div class="card" id="tipsCard" style="display:none;">
-                <div class="card-title">💡 AI Tips</div>
+                <div class="card-title"> AI Tips</div>
                 <ul class="tips-list" id="tipsList"></ul>
             </div>
         </div>
@@ -383,7 +384,7 @@
         </div>
 
         <div class="card">
-            <div class="card-title">📬 Follow-Up Details</div>
+            <div class="card-title"> Follow-Up Details</div>
             <div class="form-grid">
                 <div class="form-group full">
                     <label>Original Email (paste it here) *</label>
@@ -407,7 +408,7 @@
 
         <div class="results" id="followupResults">
             <div class="card">
-                <div class="card-title">📅 Your Follow-Up Sequence</div>
+                <div class="card-title"> Your Follow-Up Sequence</div>
                 <div class="followup-cards" id="followupList"></div>
             </div>
         </div>
@@ -421,7 +422,7 @@
         </div>
 
         <div class="card">
-            <div class="card-title">💼 Message Details</div>
+            <div class="card-title"> Message Details</div>
             <div class="form-grid">
                 <div class="form-group full">
                     <label>Platform</label>
@@ -458,7 +459,7 @@
 
         <div class="results" id="socialResults">
             <div class="card">
-                <div class="card-title" id="socialResultTitle">💼 LinkedIn Messages</div>
+                <div class="card-title" id="socialResultTitle"> LinkedIn Messages</div>
                 <div class="variations" id="socialVariations"></div>
             </div>
         </div>
@@ -483,7 +484,7 @@
 <div class="notification" id="notification"></div>
 
 <script>
-const API = 'https://mailsniper-backend.onrender.com';
+const API = ['localhost','127.0.0.1'].includes(location.hostname) ? 'http://localhost:3000' : 'https://mailsniper-backend-3als.onrender.com';
 let currentUser = null;
 let selectedTemplate = 'General outreach';
 
@@ -701,7 +702,7 @@ async function generateSocial() {
         const data = await res.json();
         if (!res.ok) throw new Error(data.error);
 
-        document.getElementById('socialResultTitle').textContent = `💼 ${platform} Messages`;
+        document.getElementById('socialResultTitle').textContent = `${platform} Messages`;
         const varEl = document.getElementById('socialVariations');
         varEl.innerHTML = (data.variations || []).map(v => `
             <div class="variation-card">

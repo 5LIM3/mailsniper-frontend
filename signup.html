@@ -28,7 +28,8 @@
         .switch-auth a { color: var(--accent); text-decoration: none; }
         .error-msg { background: rgba(255,71,87,0.1); border: 1px solid rgba(255,71,87,0.3); color: var(--error); padding: 12px 16px; border-radius: 8px; font-size: 13px; margin-bottom: 20px; display: none; }
         .free-badge { background: rgba(0,229,255,0.08); border: 1px solid rgba(0,229,255,0.2); color: var(--accent); padding: 8px 16px; border-radius: 8px; font-size: 13px; text-align: center; margin-bottom: 24px; }
-    </style>
+    [class*="icon"]:empty{display:none}
+</style>
 </head>
 <body>
     <div class="auth-card">
@@ -58,7 +59,7 @@
     </div>
 
     <script>
-        const API = 'https://mailsniper-backend.onrender.com';
+        const API = ['localhost','127.0.0.1'].includes(location.hostname) ? 'http://localhost:3000' : 'https://mailsniper-backend-3als.onrender.com';
 
         if (localStorage.getItem('msToken')) window.location.href = 'dashboard.html';
 
